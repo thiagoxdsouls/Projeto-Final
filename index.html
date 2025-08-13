@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rap Geek</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Lemon&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --roxo-claro: #A55EEA;
+            --roxo-escuro: #6C3483;
+            --fundo: #F3E8F9;
+            --texto: #333;
+            --link: #bb86fc;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            background-color: #fff;
+            color: var(--texto);
+        }
+        header {
+            background-color: var(--roxo-escuro);
+        }
+        .nav-link {
+            color: #fff;
+            font-weight: 600;
+        }
+        .inicio-fundo {
+            background-image: url('img/4965007.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+        }
+        .botao-inicio {
+            background-color: var(--roxo-claro);
+            border-radius: 30px;
+            border: none;
+            width: 14em;
+            height: 3em;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        .botao-inicio:hover {
+            background-color: var(--roxo-escuro);
+        }
+        .display-4 {
+            text-shadow: -3px 3px var(--roxo-claro);
+        }
+        #tropicalia {
+            padding-top: 5rem;
+            background: url('img/flor.png') top right no-repeat,
+                        url('img/flor-esquerda.png') bottom left no-repeat;
+            background-size: 180px;
+        }
+        h2 {
+            font-family: 'Lemon', serif;
+            font-size: 2.5em;
+            color: var(--roxo-claro);
+        }
+        #galeria {
+            background-color: var(--fundo);
+            padding: 2rem 0;
+        }
+        #contato {
+            background-image: url('img/4965007.jpg');
+            background-size: cover;
+            padding: 4rem 0;
+        }
+        .formulario {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            font-weight: bold;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .form-control {
+            background-color: #F1EDEF;
+        }
+        footer {
+            background-color: var(--roxo-escuro);
+            color: #fff;
+        }
+        footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Menu de acessibilidade */
+        .menu-acessibilidade {
+            position: fixed;
+            top: 2rem;
+            right: 20px;
+            z-index: 1100;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        #botao-acessibilidade {
+            background-color: var(--roxo-claro);
+            border: none;
+            padding: 10px 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            transition: background-color 0.3s ease;
+        }
+        #botao-acessibilidade:hover {
+            background-color: var(--roxo-escuro);
+        }
+        .opcoes-acessibilidade {
+            margin-top: 8px;
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            animation: fadeIn 0.3s ease forwards;
+        }
+        .opcoes-acessibilidade button {
+            background-color: var(--roxo-claro);
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 6px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .opcoes-acessibilidade button:hover {
+            background-color: var(--roxo-escuro);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Lista de artistas centralizada */
+        .artistas-destaque {
+            max-width: 500px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+        .artistas-destaque ul {
+            list-style: none;
+            padding: 0;
+        }
+        .artistas-destaque li {
+            background-color: #fff;
+            margin: 0.5rem 0;
+            padding: 0.8rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .artistas-destaque a {
+            text-decoration: none;
+            color: var(--roxo-escuro);
+            font-weight: 600;
+        }
+        .artistas-destaque a:hover {
+            color: var(--roxo-claro);
+        }
+
+        /* Alto contraste */
+        .alto-contraste {
+            background-color: #000 !important;
+            color: #fff !important;
+        }
+        .alto-contraste a {
+            color: yellow !important;
+        }
+        .opcoes-acessibilidade.apresenta-lista {
+            display: flex !important;
+        }
+    </style>
+</head>
+<body>
+<header class="p-4">
+    <nav class="container d-flex justify-content-between align-items-center flex-wrap">
+        <ul class="nav">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+        </ul>
+        <!-- Menu de Acessibilidade -->
+        <div id="acessibilidade" class="menu-acessibilidade"> 
+            <button id="botao-acessibilidade" aria-expanded="false"><i class="bi bi-universal-access"></i> Acessibilidade</button>
+            <div id="opcoes-acessibilidade" class="opcoes-acessibilidade">
+                <button id="aumentar-fonte"><i class="bi bi-plus-lg"></i> A+</button>
+                <button id="diminuir-fonte"><i class="bi bi-dash-lg"></i> A-</button>
+                <button id="alterna-contraste"><i class="bi bi-shadows"></i> Contraste</button>         
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container my-5">
+    <!-- Início -->
+    <section id="inicio" class="my-5">
+        <div class="inicio-fundo text-white p-4">
+            <h1 class="display-4 fst-italic fw-bold">Boas-vindas ao Rap Geek Radio</h1>
+            <a href="#rap" class="btn btn-primary btn-lg botao-inicio fw-semibold mt-3">Quero conhecer!</a>
+        </div>
+    </section>
+
+    <!-- Rap Geek -->
+    <section id="rap" class="my-5 pt-5 text-center">
+        <h2>O que é o Rap Geek?</h2>
+        <p class="mt-3">
+            O <strong>Rap Geek</strong> é um subgênero do rap que mistura rimas, flow e batidas 
+            tradicionais do hip hop com referências à cultura pop, nerd e geek.  
+            Ele traz temas inspirados em <em>animes</em>, <em>games</em>, filmes, HQs e até
+            literatura fantástica, criando um universo lírico que conecta fãs de música e de cultura geek.  
+        </p>
+        <p>
+            Esse movimento começou a ganhar destaque no Brasil a partir da década de 2010, com a ascensão de canais no YouTube 
+            e artistas independentes que usavam a internet para divulgar seus trabalhos.  
+            Hoje, o Rap Geek tem uma base de fãs apaixonada, com comunidades ativas nas redes sociais e eventos dedicados.
+        </p>
+
+        <!-- Lista de Artistas centralizada -->
+        <div class="artistas-destaque">
+            <h3>🎤 Artistas de Destaque no Cenário</h3>
+            <ul>
+                <li><a href="https://www.youtube.com/@KaitoOFC" target="_blank" rel="noopener noreferrer">Kaito</a></li>
+                <li><a href="https://www.youtube.com/channel/UC2HoU9eqcVX7vCeavbLrqGw" target="_blank" rel="noopener noreferrer">Blxck</a></li>
+                <li><a href="https://www.youtube.com/@AniRap" target="_blank" rel="noopener noreferrer">Anirap</a></li>
+                <li><a href="https://www.youtube.com/@M4rkim" target="_blank" rel="noopener noreferrer">M4rkim</a></li>
+                <li><a href="https://www.youtube.com/channel/UCJSl43aVkxN_3j9MC2mABiQ" target="_blank" rel="noopener noreferrer">Anny</a></li>
+            </ul>
+        </div>
+
+        <h2 class="mt-5">Rappers Famosos</h2>
+        <div class="row g-4 justify-content-center mt-3">
+            <div class="col-md-4"><img src="img/rap-image1.jpg" class="img-fluid rounded-5" alt="Imagem 1"></div>
+            <div class="col-md-4"><img src="img/rap-image2.jpg" class="img-fluid rounded-5" alt="Imagem 2"></div>
+            <div class="col-md-4"><img src="img/rap-image3.jpg" class="img-fluid rounded-5" alt="Imagem 3"></div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="text-center py-5">
+        <div class="container p-5 formulario rounded-5">
+            <h2 class="mb-3">Entre em contato</h2>
+            <form>
+                <div class="mb-3 text-start">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" class="form-control rounded-3 mt-1">
+                </div>
+                <div class="mb-3 text-start">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control rounded-3 mt-1">
+                </div>
+                <div class="mb-3 text-start">
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" class="form-control rounded-4 mt-2" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg rounded-pill w-100">Enviar mensagem</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="text-center p-3">
+    <p>Acesse nossas redes:</p>
+    <a href="#"><i class="bi bi-whatsapp"></i></a>
+    <a href="#"><i class="bi bi-instagram"></i></a>
+    <a href="#"><i class="bi bi-tiktok"></i></a>
+    <p class="mt-3">Desenvolvido por Thiago Cavalcante E Silva Araujo. Projeto fictício sem fins comerciais.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/4.0.9/scrollreveal.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const botaoDeAcessibilidade = document.getElementById('botao-acessibilidade');
+    const opcoesDeAcessibilidade = document.getElementById('opcoes-acessibilidade');
+    botaoDeAcessibilidade.addEventListener('click', () => {
+        opcoesDeAcessibilidade.classList.toggle('apresenta-lista');
+        const aberto = botaoDeAcessibilidade.getAttribute('aria-expanded') === 'true';
+        botaoDeAcessibilidade.setAttribute('aria-expanded', !aberto);
+    });
+
+    let tamanhoAtualFonte = 1;
+    document.getElementById('aumentar-fonte').addEventListener('click', () => {
+        tamanhoAtualFonte += 0.1;
+        document.body.style.fontSize = `${tamanhoAtualFonte}rem`;
+    });
+    document.getElementById('diminuir-fonte').addEventListener('click', () => {
+        tamanhoAtualFonte -= 0.1;
+        document.body.style.fontSize = `${tamanhoAtualFonte}rem`;
+    });
+    document.getElementById('alterna-contraste').addEventListener('click', () => {
+        document.body.classList.toggle('alto-contraste');
+    });
+
+    ScrollReveal().reveal('#inicio, #rap, #galeria, #contato', { delay: 300, distance: '50px', origin: 'bottom' });
+});
+</script>
+</body>
+</html>
